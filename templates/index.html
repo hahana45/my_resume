@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>履歷</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="header-section">
+                <div class="header-text">
+                    <h1 id="name">載入中...</h1>
+                    <p id="english_name" style="color: #888; margin: 5px 0;"></p>
+                    <p><span id="birthday"></span> | <span id="gender"></span></p>
+                </div>
+                
+                <div class="header-photo">
+                    <img id="profile_pic" src="" alt="大頭照">
+                </div>
+            </div>
+
+            <h3>關於我</h3>
+            <div class="info-row">
+                <div class="info-label">就業狀態</div>
+                <div class="info-content" id="status"></div>
+            </div>
+            <div class="info-row">
+                <div class="info-label">籍貫</div>
+                <div class="info-content" id="hometown"></div>
+            </div>
+            <div class="info-row">
+                <div class="info-label">綽號</div>
+                <div class="info-content" id="nickname"></div>
+            </div>
+            <div class="info-row">
+                <div class="info-label">聯絡電話</div>
+                <div class="info-content" id="phone"></div>
+            </div>
+            <div class="info-row">
+                <div class="info-label">電子信箱</div>
+                <div class="info-content" id="email"></div>
+            </div>
+            <div class="info-row">
+                <div class="info-label">通訊地址</div>
+                <div class="info-content" id="address"></div>
+            </div>
+            <div class="info-row">
+                <div class="info-label">駕駛執照</div> <!--修改-->
+                <div class="info-content" id="license"></div>
+            </div>
+            <div class="info-row">
+                <div class="info-label">交通工具</div><!--修改-->
+                <div class="info-content" id="transportation"></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>學歷</h3>
+            <div class="info-content" id="education"></div>
+        </div>
+        
+        <div class="card">
+            <h3>工作經驗</h3>
+            <div class="info-content" id="work_exp"></div>
+        </div>
+
+        <div class="card">
+            <h3>求職條件</h3>
+            <div class="info-row">
+                <div class="info-label">希望性質</div>
+                <div class="info-content" id="job_preferences"></div>
+            </div>
+            <div class="info-row">
+                <div class="info-label">上班時段</div>
+                <div class="info-content" id="job_hours"></div>
+            </div>
+            <div class="info-row">
+                <div class="info-label">可上班日</div>
+                <div class="info-content" id="job_days"></div>
+            </div>
+            <div class="info-row">
+                <div class="info-label">希望待遇</div>
+                <div class="info-content" id="job_treatment"></div>
+            </div>
+            <div class="info-row">
+                <div class="info-label">希望地點</div>
+                <div class="info-content" id="job_location"></div>
+            </div>
+            <div class="info-row">
+                <div class="info-label">希望職稱</div>
+                <div class="info-content" id="job_title"></div>
+            </div>
+            <div class="info-row">
+                <div class="info-label">希望產業</div>
+                <div class="info-content" id="job_category"></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>語言</h3>
+            <div class="info-content" id="languages"></div>
+        </div>
+
+        <div class="card">
+            <h3>技術專長</h3>
+            <div class="info-content" id="tech_skills"></div>
+        </div>
+
+        <div class="card">
+            <h3>自我介紹</h3>
+            <div class="bio-text" id="autobiography"></div>
+        </div>
+
+        <div class="card">
+            <h3>專案成就</h3>
+            <div class="info-content" id="projects"></div>
+        </div>
+
+        <div class="card">
+            <h3>附件</h3>
+            <div class="info-content" id="attachments"></div>
+        </div>
+
+        <div id="custom-sections-container"></div>
+        <div style="text-align: center; margin: 30px 0;">
+            <button onclick="openModal()" style="background: none; border: 2px dashed #bbb; color: #888; padding: 15px 30px; border-radius: 8px; cursor: pointer; font-size: 18px; width: 100%;">
+                + 新增自訂內容
+            </button>
+        </div>
+
+        <div id="customModal" style="display:none; position:fixed; z-index:999; left:0; top:0; width:100%; height:100%; background-color:rgba(0,0,0,0.5);">
+            <div style="background-color: white; margin: 5% auto; adding: 30px; padding: 25px; width: 90%; max-width: 1000px; border-radius: 15px;  box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+                <h3>新增自訂內容</h3>
+                <div style="text-align: center;">
+                    <label style="display: block; margin-bottom: 5px; color: #666; text-align: left;">標題名稱：</label>
+                    <input type="text" id="new-title" placeholder="*必填" 
+                        style="width: 95%; margin-bottom: 15px; padding: 12px; border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box;">
+                    <label style="display: block; margin-bottom: 5px; color: #666; text-align: left;">上傳圖片</label>
+                    <input type="file" id="new-file" accept="image/*" 
+                            style="width: 95%; margin-bottom: 15px; padding: 12px; border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box;">
+                    <label style="display: block; margin-bottom: 5px; color: #666; text-align: left;">內容說明</label>      
+                    <textarea id="new-desc" placeholder="*必填" 
+                            style="width: 95%; height: 200px; margin-bottom: 15px; padding: 12px; border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box; font-family: inherit;"></textarea>
+                    <label style="display: block; margin-bottom: 5px; color: #666; text-align: left;">連結</label>
+                    <input type="text" id="new-link" placeholder="https://..." 
+                        style="width: 95%; margin-bottom: 20px; padding: 12px; border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box;">
+                    
+                
+                    <button onclick="closeModal()" style="padding: 10px 20px; border-radius: 5px; border: 1px solid #ccc; background: white; cursor: pointer;">取消</button>
+                    <button onclick="saveSection()" style="padding: 10px 25px; border-radius: 5px; background: #000; color: white; border: none; cursor: pointer; margin-left: 40px;">儲存</button>
+                </div>
+            </div>
+
+            <input type="hidden" id="edit-id">
+
+        </div>
+    </div>
+
+
+    
+
+    <script>
+        fetch('/api/resume')
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) return;
+    
+                // 1. 處理大頭照
+                if (data.profile_pic) {
+                    document.getElementById('profile_pic').src = "/static/images/" + data.profile_pic;
+                }
+    
+                // 2. 遍歷處理所有資料
+                Object.keys(data).forEach(key => {
+                    const element = document.getElementById(key);
+                    if (!element) return;
+                    
+                    // --- 狀況 A：處理「專案成就」的連結 ---
+                    if (key === 'projects' && data[key]) {
+                        const projectItems = data[key].split(';');
+                        // 增加 margin-top: 0 讓它緊貼「專案成就」標題
+                        let html = '<div class="project-container" style="margin-top: 0;">';
+                        
+                        projectItems.forEach(item => {
+                            const [title, target] = item.split('|');
+                            if (!target) return;
+
+                            const isPdf = target.toLowerCase().endsWith('.pdf');
+                            
+                            if (isPdf) {
+                                // --- 處理 PDF 專案 ---
+                                html += `
+                                    <div class="project-item" style="margin-bottom: 10px;">
+                                        <p style="margin: 0 0 5px 0; font-weight: normal;">${title}</p>
+                                        <p style="margin: 0 0 10px 0;">
+                                            <a href="/static/docs/${target}" target="_blank" class="pdf-link" style="margin: 0;">📄 點此在新視窗開啟 PDF 全螢幕閱讀</a>
+                                        </p>
+                                        <embed src="/static/docs/${target}" type="application/pdf" width="100%" height="400px" style="border: 1px solid #ddd; display: block;" />
+                                    </div>`;
+                            } else {
+                                // --- 處理網頁連結專案 ---
+                                html += `
+                                    <div class="project-item" style="margin-bottom: 10px;">
+                                        <p style="margin: 0 0 5px 0;">${title}</p>
+                                        <p style="margin: 0;">
+                                            <a href="${target}" target="_blank" class="pdf-link" >🔗 前往專案連結</a>
+                                        </p>
+                                    </div>`;
+                            }
+                        });
+                        html += '</div>';
+                        element.innerHTML = html;
+                    }
+    
+                    // --- 狀況 B：處理「附件」的多張圖片 ---
+                    else if (key === 'attachments' && data[key]) {
+                        const pairs = data[key].split(';');
+                        
+                        let photoHtml = '<div class="attachment-grid">';
+                        
+                        pairs.forEach(pair => {
+                            const [fileName, description] = pair.split('|');
+                            
+                            if (fileName.trim()) {
+                               
+                                photoHtml += `
+                                    <div class="attachment-item">
+                                        <img src="/static/images/${fileName.trim()}" alt="${description || '附件圖片'}">
+                                        <div class="attachment-info">
+                                            <p>${description || ""}</p>
+                                        </div>
+                                    </div>`;
+                            }
+                        });
+                        
+                        photoHtml += '</div>';
+                        element.innerHTML = photoHtml;
+                    }
+    
+                    // --- 狀況 C：處理「語言」和原本的清單 ---
+                    else if (['education', 'work_exp', 'languages', 'tech_skills'].includes(key)) {
+                        if (data[key] && data[key].includes(';')) {
+                            const items = data[key].split(';');
+                            let listHtml = '<ul class="resume-list">';
+                            items.forEach(item => {
+                                // 檢查語言那邊有沒有放圖片
+                                if (item.trim().endsWith('.jpg') || item.trim().endsWith('.png')) {
+                                    listHtml += `<img src="/static/images/${item.trim()}" style="width: 300px; display: block; margin-top: 5px;">`;
+                                } else if (item.trim()) {
+                                    listHtml += `<li>${item.trim()}</li>`;
+                                }
+                            });
+                            listHtml += '</ul>';
+                            element.innerHTML = listHtml;
+                        } else {
+                            element.innerText = data[key] || "";
+                        }
+                    }
+    
+                    // --- 狀況 D：一般文字 ---
+                    else if (key !== 'profile_pic') {
+                        element.innerText = data[key] || "";
+                    }
+                });
+            });
+
+
+        // 新增打開與關閉彈窗
+        function openModal() { document.getElementById('customModal').style.display = 'block'; }
+        function closeModal() { document.getElementById('customModal').style.display = 'none'; }
+
+        // 儲存新區塊
+        function saveSection() {
+            const editId = document.getElementById('edit-id').value;
+            const title = document.getElementById('new-title').value;
+            const desc = document.getElementById('new-desc').value;
+            const link = document.getElementById('new-link').value;
+            const fileInput = document.getElementById('new-file');
+        
+            if (!title.trim() || !desc.trim()) {
+                alert("標題和內容是必填的！");
+                return;
+            }
+        
+            const formData = new FormData();
+            formData.append('title', title);
+            formData.append('description', desc);
+            formData.append('link', link);
+            if (fileInput.files[0]) formData.append('file', fileInput.files[0]);
+        
+            // --- 關鍵判斷：如果有 editId 就是修改 (PUT)，否則就是新增 (POST) ---
+            const url = editId ? `/api/custom_sections/${editId}` : '/api/custom_sections';
+            const method = editId ? 'PUT' : 'POST';
+        
+            fetch(url, {
+                method: method,
+                body: formData
+            })
+            .then(res => res.json())
+            .then(data => {
+                alert(data.message);
+                location.reload();
+            });
+        }
+
+        /*
+        function saveSection() {
+            const title = document.getElementById('new-title').value;
+            const desc = document.getElementById('new-desc').value;
+            const link = document.getElementById('new-link').value;
+            const fileInput = document.getElementById('new-file');
+        
+            if (!title.trim() || !desc.trim()) {
+                alert("標題和內容是必填的！");
+                return;
+            }
+        
+            // 使用 FormData 包裝資料
+            const formData = new FormData();
+            formData.append('title', title);
+            formData.append('description', desc);
+            formData.append('link', link);
+            
+            // 如果有選檔案，就加進去
+            if (fileInput.files[0]) {
+                formData.append('file', fileInput.files[0]);
+            }
+        
+            fetch('/api/custom_sections', {
+                method: 'POST',
+                body: formData
+            })
+            .then(res => res.json())
+            .then(data => {
+                alert(data.message);
+                location.reload();
+            })
+            .catch(err => console.error("上傳失敗:", err));
+        }
+        */
+
+        // 頁面載入時讀取自訂內容
+        fetch('/api/custom_sections')
+            .then(res => res.json())
+            .then(sections => {
+                const container = document.getElementById('custom-sections-container');
+                sections.forEach(s => {
+                    
+                    container.innerHTML += `
+                    <div class="card" style="position: relative;">
+
+                        <button onclick='editSection(${JSON.stringify(s)})' style="position: absolute; top: 10px; right: 60px; background: #000; color: white; border: none; border-radius: 5px; cursor: pointer; padding: 5px 10px;">
+                            編輯
+                        </button>
+                        
+                        <button onclick="deleteSection(${s.id})" style="position: absolute; top: 10px; right: 10px; background: #000; color: white; border: none; border-radius: 5px; cursor: pointer; padding: 5px 10px;">
+                            刪除
+                        </button>
+
+                        <h3>${s.title}</h3>
+                        <div class="info-content">
+                            ${s.image_name ? `
+                                <div style="margin-bottom: 15px; text-align: center;">
+                                    <img src="/static/images/${s.image_name}" 
+                                        style="max-width: 95%; height: auto; border-radius: 8px; border: 1px solid #eee; display: inline-block;">
+                                </div>` : ''}
+                            
+                            <p style="white-space: pre-wrap; margin: 0; color: #444; line-height: 1.6;">
+                                ${s.description}
+                            </p>
+                            
+                            ${s.link ? `
+                                <div style="margin-top: 15px;">
+                                    <a href="${s.link}" target="_blank" class="pdf-link"">🔗 相關連結</a>
+                                </div>` : ''}
+                        </div>
+                    </div>
+                `;
+            });
+        });
+
+        // 刪除
+        function deleteSection(id) {
+            console.log("準備刪除的 ID 是:", id); 
+            
+            if (!id) {
+                alert("錯誤：找不到該項目的 ID");
+                return;
+            }
+        
+            if (confirm("妳確定要刪除這個項目嗎？")) {
+                
+                fetch('/api/custom_sections/' + id, {
+                    method: 'DELETE'
+                })
+                .then(res => {
+                    if (!res.ok) throw new Error('刪除失敗');
+                    return res.json();
+                })
+                .then(data => {
+                    alert(data.message || "已刪除");
+                    location.reload(); 
+                })
+                .catch(err => {
+                    console.error("刪除失敗:", err);
+                    alert("刪除時發生錯誤，請檢查後端控制台");
+                });
+            }
+        }
+
+
+        // 修改
+        function editSection(s) {
+            document.getElementById('edit-id').value = s.id; 
+            document.getElementById('new-title').value = s.title;
+            document.getElementById('new-desc').value = s.description;
+            document.getElementById('new-link').value = s.link || "";
+            
+            // 改變彈窗標題
+            document.querySelector('#customModal h3').innerText = "編輯內容";
+            openModal();
+        }
+        
+        // 修改原本的 openModal，確保新增時會清空格子
+        function openModalForAdd() {
+            document.getElementById('edit-id').value = ""; 
+            document.getElementById('new-title').value = "";
+            document.getElementById('new-desc').value = "";
+            document.getElementById('new-link').value = "";
+            document.querySelector('#customModal h3').innerText = "新增自訂內容";
+            openModal();
+        }
+
+        
+    </script>
+</body>
+</html>

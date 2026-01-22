@@ -1,0 +1,174 @@
+/* 全域樣式優化 */
+body {
+    font-family: "Helvetica Neue", Helvetica, Arial, "PingFang TC", "Microsoft JhengHei", sans-serif;
+    background-color: #f0f2f5; /* 稍微深一點點的底色，增加卡片對比 */
+    color: #333;
+    line-height: 1.7;
+    margin: 0;
+    padding: 40px 15px;
+}
+
+.container {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+/* 卡片設計：潔白平整 */
+.card {
+    background: #ffffff;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    padding: 35px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.header-section {
+    display: flex !important;   /* 強制開啟彈性佈局 */
+    justify-content: space-between; /* 左右拉開 */
+    align-items: center; 
+    border-bottom: 2px solid #333;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+}
+
+.header-text {
+    flex: 1; 
+}
+
+.header-photo {
+    width: 140px;   /* 固定照片容器寬度 */
+    height: 180px;
+    margin-left: 20px;
+    background-color: #f8f9fa; /* 沒圖時的底色 */
+    border: 1px solid #ddd;
+}
+
+#profile_pic {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* 確保圖片填滿不變形 */
+    display: block;
+}
+
+h1 {
+    font-size: 32px;
+    color: #000;
+    margin: 0 0 10px 0;
+    letter-spacing: 2px;
+}
+
+h3 {
+    font-size: 20px;
+    color: #1a1a1a;
+    border-left: 5px solid #2c3e50; /* 改用左側粗線，更有設計感 */
+    padding-left: 15px;
+    margin: 10px 0 20px 0;
+}
+
+
+/* 內容排版：左右對齊 */
+.info-row {
+    display: flex;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #f8f9fa; /* 淡淡的分隔線 */
+    padding-bottom: 8px;
+}
+
+.info-label {
+    width: 100px;
+    font-weight: 600;
+    color: #666;
+    flex-shrink: 0; /* 標籤不縮放 */
+}
+
+.info-content {
+    flex: 1;
+    color: #333;
+    /* 核心設定：保留資料庫的換行並自動換行 */
+    white-space: pre-wrap; 
+    word-break: break-all;
+}
+
+/* 自我介紹與大型文本區塊 */
+.bio-text, .long-text {
+    font-size: 16px;
+    color: #444;
+    text-align: justify;
+    background-color: #fcfcfc;
+    padding: 15px;
+    border-radius: 4px;
+    white-space: pre-wrap; /* 同樣保留換行 */
+}
+
+/* 清單專用樣式 */
+.resume-list {
+    margin: 0;
+    padding-left: 20px; /* 給予點點空間 */
+    list-style-type: disc; /* 使用實心圓點 */
+}
+
+.resume-list li {
+    margin-bottom: 8px; /* 每筆資料間隔開一點 */
+    color: #333;
+}
+
+/* PDF 連結按鈕樣式 */
+.pdf-link {
+    display: inline-block;
+    padding: 8px 15px;
+    background-color: #28a745;
+    color: white !important;
+    text-decoration: none;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    font-size: 0.9em;
+}
+
+.pdf-link:hover {
+    background-color: #218838;
+}
+
+/* attachment設計 */
+.attachment-grid {
+    display: flex;
+    flex-wrap: wrap; /* 允許換行 */
+    gap: 30px; 
+    padding: 10px; 
+}
+
+.attachment-item {
+    flex: 0 1 300px; /* 卡片基礎寬度 300px */
+    background-color: #fff; 
+    border-radius: 12px; 
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08); 
+    overflow: hidden; 
+    transition: all 0.3s ease; 
+    border: 1px solid rgba(0,0,0,0.05); 
+}
+
+.attachment-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+}
+
+.attachment-item img {
+    width: 100%;
+    height: auto; 
+    /* object-fit: cover; 確保圖片填滿且不變形 */
+    border-bottom: 1px solid #f0f0f0; 
+}
+
+.attachment-info {
+    padding: 20px; /* 文字與邊框的距離 */
+    text-align: left; 
+}
+
+.attachment-info p {
+    margin: 0;
+    font-size: 14px;
+    color: #555; 
+    line-height: 1.6; 
+    font-weight: 500;
+}
+
